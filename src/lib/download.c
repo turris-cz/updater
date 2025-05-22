@@ -216,7 +216,7 @@ void download_opts_def(struct download_opts *opts) {
 	opts->connect_timeout = 600; // ten minutes
 	opts->follow_redirect = true;
 	opts->ssl_verify = true;
-	opts->ocsp = true;
+	opts->ocsp = false;
 	opts->cacert_file = DOWNLOAD_OPT_SYSTEM_CACERT; // In default use system CAs
 	opts->capath = DOWNLOAD_OPT_SYSTEM_CAPATH; // In default use compiled in path (system path)
 	opts->crl_file = NULL; // In default don't check CRL

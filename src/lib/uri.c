@@ -239,7 +239,7 @@ uri_t uri(const char *uri_str, const uri_t parent) {
 #define SET(X, DEF) do { if (parent) ret->X = parent->X; else ret->X = DEF; } while (false);
 #define SET_LIST(X) do { SET(X, NULL); list_refup(ret->X); } while (false);
 	SET(ssl_verify, true);
-	SET(ocsp, true);
+	SET(ocsp, false);
 	SET(ca_pin, false);
 	SET_LIST(pem);
 	SET_LIST(pubkey);
