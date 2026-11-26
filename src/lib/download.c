@@ -105,14 +105,17 @@ static void download_event_cb(int fd, short kind, void *userp) {
 }
 
 // Curl callback to set watched sockets
-static int download_socket_cb(CURL *curl_easy, curl_socket_t s, int what, void *userp, void *socketp) {
-	struct download_i *inst;
-	ASSERT_CURL(curl_easy_getinfo(curl_easy, CURLINFO_PRIVATE, &inst));
+// Note: curl_easy might be an internal libcurl handle (used for example for
+// connection shutdown) so it must not be expected to be one of our instances.
+static int download_socket_cb(CURL *curl_easy __attribute__((unused)), curl_socket_t s, int what, void *userp, void *socketp) {
 	struct downloader *downloader = userp;
 	struct download_socket_data *sdata = socketp;
 	if (what == CURL_POLL_REMOVE) {
-		event_free(sdata->ev);
-		free(sdata);
+		if (sdata) {
+			event_free(sdata->ev);
+			free(sdata);
+			curl_multi_assign(downloader->cmulti, s, NULL);
+		}
 	} else {
 		if (!sdata) { // New socket. No data associated.
 			sdata = malloc(sizeof *sdata);
