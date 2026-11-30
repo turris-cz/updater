@@ -107,7 +107,9 @@ static void download_event_cb(int fd, short kind, void *userp) {
 // Curl callback to set watched sockets
 // Note: curl_easy might be an internal libcurl handle (used for example for
 // connection shutdown) so it must not be expected to be one of our instances.
-static int download_socket_cb(CURL *curl_easy __attribute__((unused)), curl_socket_t s, int what, void *userp, void *socketp) {
+static int download_socket_cb(CURL *curl_easy, curl_socket_t s, int what, void *userp, void *socketp) {
+	(void) curl_easy;
+
 	struct downloader *downloader = userp;
 	struct download_socket_data *sdata = socketp;
 	if (what == CURL_POLL_REMOVE) {
@@ -239,7 +241,7 @@ download_pem_t download_pem(const uint8_t *pem, size_t len) {
 	return dpem;
 
 error:
-	ERROR("Initializing PEM failed: %s", ERR_error_string(ERR_get_error(), NULL)); 
+	ERROR("Initializing PEM failed: %s", ERR_error_string(ERR_get_error(), NULL));
 	free(dpem);
 	return NULL;
 }
