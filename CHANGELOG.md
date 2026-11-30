@@ -4,10 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [70.2.2] - 2026-11-30
 ### Fixed
 - Abort in download socket callback with newer libcurl versions that pass
   internal easy handles to it
+
+## [70.2.1] - 2025-05-22
+### Fixed
+- make OCSP off by default
 
 ## [70.2.0] - 23-04-05
 ### Added
